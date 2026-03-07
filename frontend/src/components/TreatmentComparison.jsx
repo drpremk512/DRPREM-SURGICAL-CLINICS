@@ -106,34 +106,50 @@ const TreatmentComparison = () => {
         </div>
 
         {/* Comparison Table */}
-        <GlassCard className="p-8 md:p-12">
-          <h3 className="text-2xl font-bold text-deep-blue mb-8 text-center">Treatment Comparison</h3>
-          <div className="overflow-x-auto">
-            <table className="w-full" data-testid="treatment-comparison-table">
-              <thead>
-                <tr className="border-b-2 border-slate-200">
-                  <th className="text-left py-4 px-4 font-semibold text-deep-blue">Feature</th>
-                  <th className="text-center py-4 px-4 font-semibold text-deep-blue">Gastric Balloon</th>
-                  <th className="text-center py-4 px-4 font-semibold text-deep-blue">Bariatric Surgery</th>
-                </tr>
-              </thead>
-              <tbody className="text-slate-700">
-                {[
-                  { feature: 'Procedure Type', balloon: 'Endoscopic', surgery: 'Laparoscopic' },
-                  { feature: 'Incisions', balloon: 'None', surgery: 'Small keyhole' },
-                  { feature: 'Recovery', balloon: 'Quick (1-2 days)', surgery: 'Moderate (1-2 weeks)' },
-                  { feature: 'Weight Loss', balloon: 'Moderate (10-15%)', surgery: 'Significant (25-35%)' },
-                  { feature: 'Duration', balloon: '6 months', surgery: 'Permanent' },
-                  { feature: 'Best For', balloon: 'BMI 27-35', surgery: 'BMI >35' },
-                ].map((row, idx) => (
-                  <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50/50">
-                    <td className="py-4 px-4 font-medium">{row.feature}</td>
-                    <td className="py-4 px-4 text-center">{row.balloon}</td>
-                    <td className="py-4 px-4 text-center">{row.surgery}</td>
+        <GlassCard className="p-6 md:p-12">
+          <h3 className="text-2xl font-bold text-deep-blue mb-8 text-center">Detailed Treatment Comparison</h3>
+          
+          {/* Mobile-friendly responsive table */}
+          <div className="overflow-x-auto -mx-4 md:mx-0">
+            <div className="inline-block min-w-full align-middle">
+              <table className="w-full min-w-[600px]" data-testid="treatment-comparison-table">
+                <thead>
+                  <tr className="border-b-2 border-slate-200">
+                    <th className="text-left py-4 px-3 md:px-4 font-semibold text-deep-blue text-sm md:text-base">Feature</th>
+                    <th className="text-center py-4 px-3 md:px-4 font-semibold text-deep-blue text-sm md:text-base">Gastric Balloon</th>
+                    <th className="text-center py-4 px-3 md:px-4 font-semibold text-deep-blue text-sm md:text-base">Bariatric Surgery</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="text-slate-700">
+                  {[
+                    { feature: 'Procedure Type', balloon: 'Endoscopic', surgery: 'Laparoscopic' },
+                    { feature: 'Incisions', balloon: 'None', surgery: 'Small keyhole' },
+                    { feature: 'Recovery Time', balloon: '1-2 days', surgery: '1-2 weeks' },
+                    { feature: 'Weight Loss', balloon: '10-15%', surgery: '25-35%' },
+                    { feature: 'Duration', balloon: '6 months', surgery: 'Permanent' },
+                    { feature: 'Best For', balloon: 'BMI 27-35', surgery: 'BMI >35' },
+                    { feature: 'Hospital Stay', balloon: 'Same day', surgery: '1-2 days' },
+                    { feature: 'Cost Range', balloon: 'Moderate', surgery: 'Higher' },
+                  ].map((row, idx) => (
+                    <tr key={idx} className="border-b border-slate-100 hover:bg-slate-50/50">
+                      <td className="py-4 px-3 md:px-4 font-medium text-sm md:text-base">{row.feature}</td>
+                      <td className="py-4 px-3 md:px-4 text-center text-sm md:text-base">{row.balloon}</td>
+                      <td className="py-4 px-3 md:px-4 text-center text-sm md:text-base">{row.surgery}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          
+          <div className="mt-8 text-center">
+            <p className="text-slate-600 mb-4">Need help choosing the right treatment?</p>
+            <Button
+              onClick={() => window.open('https://wa.me/919876543210?text=I%20need%20help%20choosing%20between%20Gastric%20Balloon%20and%20Bariatric%20Surgery', '_blank')}
+              className="bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 font-semibold px-8 py-3"
+            >
+              Chat with Our Treatment Coordinator
+            </Button>
           </div>
         </GlassCard>
       </div>

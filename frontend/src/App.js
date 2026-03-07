@@ -4,14 +4,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import GlassCard from '@/components/GlassCard';
+import BMICalculator from '@/components/BMICalculator';
 import MetabolicTimeMachine from '@/components/MetabolicTimeMachine';
+import WhyDietsFail from '@/components/WhyDietsFail';
 import TreatmentComparison from '@/components/TreatmentComparison';
 import DoctorProfile from '@/components/DoctorProfile';
 import SuccessStories from '@/components/SuccessStories';
 import FAQ from '@/components/FAQ';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { Activity, Shield, TrendingUp, Users, CreditCard, Heart, Stethoscope, Target } from 'lucide-react';
-import { useState } from 'react';
+import { Activity, Shield, TrendingUp, Users, CreditCard, Heart, Stethoscope, Target, MessageCircle, Phone } from 'lucide-react';
+import { useState, useRef } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 
@@ -27,6 +29,15 @@ function App() {
     city: '',
   });
   const [loading, setLoading] = useState(false);
+  const [showBMI, setShowBMI] = useState(true);
+  const assessmentRef = useRef(null);
+
+  const handleBMIComplete = (data) => {
+    setShowBMI(false);
+    setTimeout(() => {
+      assessmentRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, 300);
+  };
 
   const handleFinalSubmit = async (e) => {
     e.preventDefault();
@@ -37,6 +48,10 @@ function App() {
 
     toast.success('Thank you! Our team will contact you shortly.');
     setFinalFormData({ name: '', phone: '', weight: '', height: '', city: '' });
+  };
+
+  const openWhatsApp = (message) => {
+    window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
@@ -57,43 +72,81 @@ function App() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 py-20 text-center">
           <div className="animate-slide-up">
             <p className="text-sm font-mono text-electric-cyan uppercase tracking-widest mb-6" data-testid="hero-caption">
-              Science-Driven Weight Loss
+              Evidence-Based Weight Loss Solutions
             </p>
             <h1 className="text-5xl md:text-7xl font-bold font-manrope text-deep-blue mb-6 leading-tight" data-testid="hero-headline">
-              The Biology of Change:<br />Reclaim Your Future.
+              Advanced Medical Solutions<br />for Sustainable Weight Loss
             </h1>
-            <p className="text-xl md:text-2xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed" data-testid="hero-subheadline">
-              Obesity is a medical condition — not a failure of willpower.<br />
-              Our AI-driven metabolic assessment shows how your health may change in the future.
+            <p className="text-xl md:text-2xl text-slate-600 mb-12 max-w-4xl mx-auto leading-relaxed" data-testid="hero-subheadline">
+              From non-surgical gastric balloon to advanced bariatric surgery,<br />
+              discover safe and effective treatments for long-term weight loss and metabolic health.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <Button
                 onClick={() => document.getElementById('assessment')?.scrollIntoView({ behavior: 'smooth' })}
-                className="bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 text-lg px-8 py-6 font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse-glow"
+                className="bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 text-lg px-10 py-7 font-bold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 animate-pulse-glow"
                 data-testid="hero-primary-cta"
               >
-                Calculate My Metabolic Age
+                Calculate My Metabolic Age →
               </Button>
               <Button
-                onClick={() => document.getElementById('treatments')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => openWhatsApp('Hi, I want to talk to Dr. Prem\'s team about weight loss treatment')}
                 variant="outline"
-                className="border-2 border-deep-blue text-deep-blue hover:bg-deep-blue hover:text-white text-lg px-8 py-6 font-semibold rounded-full"
-                data-testid="hero-secondary-cta"
+                className="border-2 border-deep-blue text-deep-blue hover:bg-deep-blue hover:text-white text-lg px-10 py-7 font-semibold rounded-full flex items-center gap-2"
+                data-testid="hero-whatsapp-cta"
               >
-                Explore Non-Surgical Balloon Treatment
+                <MessageCircle className="w-5 h-5" />
+                Talk to Dr. Prem's Team
               </Button>
             </div>
 
-            <p className="text-slate-500 text-sm" data-testid="hero-reassurance">
-              🔒 No pressure. No judgment. Just science-backed guidance.
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-16">
+              <GlassCard className="p-6 text-center" hover={false}>
+                <p className="text-3xl font-bold text-electric-cyan mb-2">500+</p>
+                <p className="text-slate-600">Successful Procedures</p>
+              </GlassCard>
+              <GlassCard className="p-6 text-center" hover={false}>
+                <p className="text-3xl font-bold text-electric-cyan mb-2">95%</p>
+                <p className="text-slate-600">Patient Satisfaction</p>
+              </GlassCard>
+              <GlassCard className="p-6 text-center" hover={false}>
+                <p className="text-3xl font-bold text-electric-cyan mb-2">15+</p>
+                <p className="text-slate-600">Years of Excellence</p>
+              </GlassCard>
+            </div>
+
+            <p className="text-slate-500 text-sm mt-8" data-testid="hero-reassurance">
+              🔒 No pressure. No judgment. Just science-backed medical care.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Metabolic Time Machine */}
-      <MetabolicTimeMachine />
+      {/* BMI Calculator Section */}
+      <div className="w-full py-16 px-4 bg-white" id="assessment">
+        <div className="max-w-7xl mx-auto">
+          {showBMI && <BMICalculator onComplete={handleBMIComplete} />}
+          <div ref={assessmentRef}>
+            {!showBMI && <MetabolicTimeMachine />}
+            {showBMI && (
+              <div className="text-center">
+                <p className="text-slate-600 mb-4">Already know your BMI?</p>
+                <Button
+                  onClick={() => setShowBMI(false)}
+                  variant="outline"
+                  className="border-electric-cyan text-electric-cyan hover:bg-electric-cyan hover:text-deep-blue"
+                >
+                  Skip to Full Metabolic Assessment
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Why Diets Fail Section */}
+      <WhyDietsFail />
 
       {/* Treatment Options */}
       <TreatmentComparison />
@@ -250,13 +303,55 @@ function App() {
       <section className="w-full py-20 px-4 bg-deep-blue" id="contact">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold font-manrope text-white mb-6" data-testid="final-cta-headline">
-            Your Future Health Starts Today.
+            Take the First Step Toward Better Health
           </h2>
-          <p className="text-xl text-slate-300 mb-12">
-            Take the first step toward a healthier, happier life. Our team is ready to guide you.
+          <p className="text-xl text-slate-300 mb-4">
+            Your journey to sustainable weight loss and improved metabolic health starts here.
+          </p>
+          <p className="text-lg text-slate-400 mb-12">
+            Schedule a consultation, get your AI health assessment, or speak with our treatment coordinator.
           </p>
 
+          {/* Multiple CTAs */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <GlassCard className="p-6 bg-white/5 border-white/10 text-center hover:bg-white/10 transition-all cursor-pointer" onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20schedule%20a%20consultation%20with%20Dr%20Prem%20Kumar', '_blank')}>
+              <div className="w-16 h-16 rounded-full bg-electric-cyan/20 flex items-center justify-center mx-auto mb-4">
+                <Phone className="w-8 h-8 text-electric-cyan" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Book Consultation</h3>
+              <p className="text-slate-300 text-sm mb-4">Speak directly with Dr Prem Kumar</p>
+              <Button className="w-full bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 font-semibold">
+                Schedule Now
+              </Button>
+            </GlassCard>
+
+            <GlassCard className="p-6 bg-white/5 border-white/10 text-center hover:bg-white/10 transition-all cursor-pointer" onClick={() => document.getElementById('assessment')?.scrollIntoView({ behavior: 'smooth' })}>
+              <div className="w-16 h-16 rounded-full bg-electric-cyan/20 flex items-center justify-center mx-auto mb-4">
+                <Activity className="w-8 h-8 text-electric-cyan" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">AI Health Assessment</h3>
+              <p className="text-slate-300 text-sm mb-4">Get your metabolic age report</p>
+              <Button className="w-full bg-white/10 text-white border border-white/20 hover:bg-white/20 font-semibold">
+                Start Assessment
+              </Button>
+            </GlassCard>
+
+            <GlassCard className="p-6 bg-white/5 border-white/10 text-center hover:bg-white/10 transition-all cursor-pointer" onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20check%20my%20treatment%20eligibility', '_blank')}>
+              <div className="w-16 h-16 rounded-full bg-electric-cyan/20 flex items-center justify-center mx-auto mb-4">
+                <MessageCircle className="w-8 h-8 text-electric-cyan" />
+              </div>
+              <h3 className="text-lg font-bold text-white mb-2">Chat with Team</h3>
+              <p className="text-slate-300 text-sm mb-4">Get instant answers on WhatsApp</p>
+              <Button className="w-full bg-[#25D366] text-white hover:bg-[#20BA5A] font-semibold">
+                Start Chat
+              </Button>
+            </GlassCard>
+          </div>
+
+          {/* Contact Form */}
           <GlassCard className="p-8 md:p-12 bg-white/10 border-white/20">
+            <h3 className="text-2xl font-bold text-white mb-4">Or Leave Your Details</h3>
+            <p className="text-slate-300 mb-8">We'll call you back within 24 hours</p>
             <form onSubmit={handleFinalSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="text-left">
@@ -320,7 +415,7 @@ function App() {
                 className="w-full bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 text-lg py-6 font-bold"
                 data-testid="final-form-submit"
               >
-                Start My Weight Loss Journey
+                Request Callback
               </Button>
             </form>
           </GlassCard>
