@@ -1,0 +1,80 @@
+{
+  "identity": {
+    "name": "Metabolic Future Clinic",
+    "tone": "Futuristic, Empathetic, Scientific, Premium",
+    "mission": "To guide patients from anxiety to metabolic mastery through science and compassion.",
+    "aesthetic": "Apple Health meets Sci-Fi Medical Dashboard. Clinical White for trust, Deep Space Blue for depth, Electric Cyan for hope."
+  },
+  "typography": {
+    "primary_font": "Manrope",
+    "secondary_font": "Inter",
+    "mono_font": "JetBrains Mono",
+    "scale": {
+      "h1": "text-5xl md:text-7xl font-bold tracking-tight",
+      "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body": "text-base md:text-lg leading-relaxed text-slate-600",
+      "caption": "text-sm font-mono text-cyan-500 uppercase tracking-widest"
+    }
+  },
+  "colors": {
+    "background": {
+      "light": "#FAFAFA",
+      "dark": "#0A192F",
+      "glass": "rgba(255, 255, 255, 0.7)"
+    },
+    "text": {
+      "primary": "#0A192F",
+      "secondary": "#475569",
+      "accent": "#00F2FF"
+    },
+    "accent": {
+      "cyan": "#00F2FF",
+      "teal": "#2DD4BF",
+      "blue": "#3B82F6"
+    },
+    "gradients": {
+      "hero": "linear-gradient(135deg, #FAFAFA 0%, #E0F7FA 100%)",
+      "dark_card": "linear-gradient(180deg, rgba(10, 25, 47, 0.8) 0%, rgba(10, 25, 47, 0.95) 100%)",
+      "glow": "0 0 20px rgba(0, 242, 255, 0.3)"
+    }
+  },
+  "layout_strategies": {
+    "hero_section": "Split-screen or centered portal. Use the DNA background with a slow floating animation. Headline must be massive. CTA buttons should be pill-shaped with a glowing border.",
+    "metabolic_calculator": "The 'Time Machine'. Use a Dark Mode container even if the rest of the site is light. This creates a 'simulation' feel. Use step-by-step questions with smooth 'AnimatePresence' transitions.",
+    "bento_grid": "Use for Treatment Options. Uneven grid cells. Large cell for 'Gastric Balloon' (Non-surgical), Tall cell for 'Metabolic Surgery' (Long-term solution).",
+    "glassmorphism": "Heavy usage on cards. 'backdrop-blur-xl', 'bg-white/70', 'border-white/40'. Add a subtle inner shadow to create depth."
+  },
+  "component_rules": {
+    "buttons": "Pill-shaped. Primary: Deep Blue bg, Cyan text on hover. Secondary: Glass border.",
+    "forms": "Minimalist. Underline inputs or floating labels. No heavy borders.",
+    "cards": "Rounded-2xl. Soft shadows 'shadow-[0_8px_30px_rgb(0,0,0,0.04)]'. Hover: lift up 4px.",
+    "charts": "Use Recharts. Minimalist lines. Gradient fills. Hide axes lines if possible for a cleaner look."
+  },
+  "image_urls": {
+    "doctor_profile": "https://images.pexels.com/photos/31842729/pexels-photo-31842729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "patient_success": "https://images.unsplash.com/photo-1650791471813-0fd194bab16d?crop=entropy&cs=srgb&fm=jpg",
+    "hero_background": "https://images.pexels.com/photos/35967917/pexels-photo-35967917.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "tech_detail": "https://images.unsplash.com/photo-1614187519325-9ae31349a71c?crop=entropy&cs=srgb&fm=jpg"
+  },
+  "motion_guidelines": {
+    "entrance": "Stagger children by 0.1s. Fade up + small scale in.",
+    "hover": "Scale 1.02, shadow-lg, border-cyan-400/50.",
+    "scroll": "Parallax on background elements. DNA strand should rotate slowly on scroll.",
+    "loading": "A pulse ring or a 'scanning' line effect."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup Tailwind config with the custom colors (Deep Space Blue, Electric Cyan).",
+    "2. Create a 'components/ui/glass-card.jsx' reusable component.",
+    "3. Build the 'MetabolicTimeMachine' as a complex interactive widget with its own state.",
+    "4. Use the DNA image as a fixed background for the Hero section with a dark overlay if needed for text readability.",
+    "5. Ensure mobile responsiveness is flawless - text size adjustments are critical."
+  ],
+  "UNIVERSAL_GUIDELINES": [
+    "Do not use generic centered layouts everywhere.",
+    "Use 2-3x more spacing than typical (p-12, gap-8).",
+    "Every interaction needs a micro-animation.",
+    "Use 'sonner' for notifications.",
+    "Respect the Apple Health aesthetic: rounded corners, clean whites, bold data."
+  ]
+}
