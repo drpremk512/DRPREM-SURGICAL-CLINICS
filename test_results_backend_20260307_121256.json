@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "total_tests": 5,
+    "passed_tests": 5,
+    "success_rate": 100.0,
+    "timestamp": "2026-03-07T12:12:56.527055"
+  },
+  "detailed_results": [
+    {
+      "test_name": "Root API Endpoint",
+      "success": true,
+      "details": {
+        "status_code": 200,
+        "response": {
+          "message": "Metabolic Future Clinic API"
+        }
+      },
+      "timestamp": "2026-03-07T12:12:55.893660"
+    },
+    {
+      "test_name": "Assessment Calculation",
+      "success": true,
+      "details": {
+        "status_code": 200,
+        "response": {
+          "bmi": 29.4,
+          "metabolic_age": 55,
+          "obesity_risk_score": 47,
+          "trajectory_points": 11,
+          "has_recommendations": true
+        }
+      },
+      "timestamp": "2026-03-07T12:12:56.060232"
+    },
+    {
+      "test_name": "Lead Capture",
+      "success": true,
+      "details": {
+        "status_code": 200,
+        "response": {
+          "lead_id": "7abb15ec-c3f4-407c-bb53-6d9195a14f69",
+          "name": "Test User 121256",
+          "created_successfully": true
+        }
+      },
+      "timestamp": "2026-03-07T12:12:56.235354"
+    },
+    {
+      "test_name": "Get Leads",
+      "success": true,
+      "details": {
+        "status_code": 200,
+        "response": {
+          "leads_count": 1,
+          "is_array": true
+        }
+      },
+      "timestamp": "2026-03-07T12:12:56.389702"
+    },
+    {
+      "test_name": "Invalid Data Handling",
+      "success": true,
+      "details": {
+        "status_code": 422,
+        "expected_422": true,
+        "response": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"age\"],\"msg\":\"Input should be less than or equal to 80\",\"input\":200,\"ctx\":{\"le\":80},\"url\":\"https://errors.pydantic.dev/2.12/v/less_than_equal\"},{\"typ"
+      },
+      "timestamp": "2026-03-07T12:12:56.526126"
+    }
+  ]
+}
