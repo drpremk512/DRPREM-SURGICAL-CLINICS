@@ -19,7 +19,7 @@ const DoctorProfile = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
             <img
-              src="https://images.pexels.com/photos/31842729/pexels-photo-31842729.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+              src="https://customer-assets.emergentagent.com/job_future-weight/artifacts/ch9ut4du_IMG_7681.jpg"
               alt="Dr Prem Kumar"
               className="w-full rounded-2xl shadow-2xl"
               data-testid="doctor-image"
