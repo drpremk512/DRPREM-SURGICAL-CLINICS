@@ -13,12 +13,16 @@ import SuccessStories from '@/components/SuccessStories';
 import FAQ from '@/components/FAQ';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import { Activity, Shield, TrendingUp, Users, CreditCard, Heart, Stethoscope, Target, MessageCircle, Phone } from 'lucide-react';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
+import { useMetaPixel } from '@/utils/metaPixel';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+
+// Meta Pixel ID - Replace with your actual Pixel ID from Facebook Business Manager
+const META_PIXEL_ID = process.env.REACT_APP_META_PIXEL_ID || 'YOUR_PIXEL_ID_HERE';
 
 function App() {
   const [finalFormData, setFinalFormData] = useState({
@@ -32,8 +36,39 @@ function App() {
   const [showBMI, setShowBMI] = useState(true);
   const assessmentRef = useRef(null);
 
+  // Initialize Meta Pixel tracking
+  const metaPixel = useMetaPixel(META_PIXEL_ID);
+
+  // Track page sections viewed
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.5,
+      rootMargin: '0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const sectionId = entry.target.id;
+          if (sectionId === 'doctor') {
+            metaPixel.viewDoctorProfile();
+          } else if (sectionId === 'treatments') {
+            metaPixel.viewTreatment('Treatment Options');
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observe key sections
+    const sections = ['doctor', 'treatments'].map(id => document.getElementById(id)).filter(Boolean);
+    sections.forEach(section => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [metaPixel]);
+
   const handleBMIComplete = (data) => {
     setShowBMI(false);
+    metaPixel.completeBMICalculation(data.bmi, data.category);
     setTimeout(() => {
       assessmentRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, 300);
@@ -46,12 +81,16 @@ function App() {
       return;
     }
 
+    // Track lead submission
+    metaPixel.submitLead(finalFormData);
+
     toast.success('Thank you! Our team will contact you shortly.');
     setFinalFormData({ name: '', phone: '', weight: '', height: '', city: '' });
   };
 
-  const openWhatsApp = (message) => {
-    window.open(`https://wa.me/919876543210?text=${encodeURIComponent(message)}`, '_blank');
+  const openWhatsApp = (message, context) => {
+    metaPixel.clickWhatsApp(context);
+    window.open(`https://wa.me/917624959567?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
@@ -91,7 +130,10 @@ function App() {
                 Calculate My Metabolic Age →
               </Button>
               <Button
-                onClick={() => openWhatsApp('Hi, I want to talk to Dr. Prem\'s team about weight loss treatment')}
+                onClick={() => {
+                  metaPixel.clickConsultation();
+                  openWhatsApp('Hi, I want to talk to Dr. Prem\'s team about weight loss treatment', 'Hero CTA');
+                }}
                 variant="outline"
                 className="border-2 border-deep-blue text-deep-blue hover:bg-deep-blue hover:text-white text-lg px-10 py-7 font-semibold rounded-full flex items-center gap-2"
                 data-testid="hero-whatsapp-cta"
@@ -208,7 +250,7 @@ function App() {
 
           <div className="text-center">
             <Button
-              onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20join%20the%20Metabolic%20Health%20Program', '_blank')}
+              onClick={() => window.open('https://wa.me/917624959567?text=I%20want%20to%20join%20the%20Metabolic%20Health%20Program', '_blank')}
               className="bg-deep-blue text-white hover:bg-deep-blue/90 text-lg px-8 py-6 font-semibold rounded-full"
               data-testid="join-monitoring-program-button"
             >
@@ -279,7 +321,7 @@ function App() {
                 Our team assists with insurance approvals and flexible payment plans so that treatment remains accessible to everyone who needs it.
               </p>
               <Button
-                onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20check%20treatment%20eligibility%20and%20financing%20options', '_blank')}
+                onClick={() => window.open('https://wa.me/917624959567?text=I%20want%20to%20check%20treatment%20eligibility%20and%20financing%20options', '_blank')}
                 className="bg-deep-blue text-white hover:bg-deep-blue/90 px-8 py-3 font-semibold"
                 data-testid="check-eligibility-button"
               >
@@ -314,7 +356,7 @@ function App() {
 
           {/* Multiple CTAs */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <GlassCard className="p-6 bg-white/5 border-white/10 text-center hover:bg-white/10 transition-all cursor-pointer" onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20schedule%20a%20consultation%20with%20Dr%20Prem%20Kumar', '_blank')}>
+            <GlassCard className="p-6 bg-white/5 border-white/10 text-center hover:bg-white/10 transition-all cursor-pointer" onClick={() => window.open('https://wa.me/917624959567?text=I%20want%20to%20schedule%20a%20consultation%20with%20Dr%20Prem%20Kumar', '_blank')}>
               <div className="w-16 h-16 rounded-full bg-electric-cyan/20 flex items-center justify-center mx-auto mb-4">
                 <Phone className="w-8 h-8 text-electric-cyan" />
               </div>
@@ -336,7 +378,7 @@ function App() {
               </Button>
             </GlassCard>
 
-            <GlassCard className="p-6 bg-white/5 border-white/10 text-center hover:bg-white/10 transition-all cursor-pointer" onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20check%20my%20treatment%20eligibility', '_blank')}>
+            <GlassCard className="p-6 bg-white/5 border-white/10 text-center hover:bg-white/10 transition-all cursor-pointer" onClick={() => window.open('https://wa.me/917624959567?text=I%20want%20to%20check%20my%20treatment%20eligibility', '_blank')}>
               <div className="w-16 h-16 rounded-full bg-electric-cyan/20 flex items-center justify-center mx-auto mb-4">
                 <MessageCircle className="w-8 h-8 text-electric-cyan" />
               </div>

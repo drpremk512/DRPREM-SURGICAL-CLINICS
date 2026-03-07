@@ -69,7 +69,7 @@ const TreatmentComparison = () => {
             </ul>
             <Button
               className="w-full bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 font-semibold"
-              onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20learn%20more%20about%20Gastric%20Balloon%20treatment', '_blank')}
+              onClick={() => window.open('https://wa.me/917624959567?text=I%20want%20to%20learn%20more%20about%20Gastric%20Balloon%20treatment', '_blank')}
               data-testid="learn-balloon-button"
             >
               Learn About Balloon Treatment
@@ -97,7 +97,7 @@ const TreatmentComparison = () => {
             <Button
               variant="outline"
               className="w-full border-accent-blue text-accent-blue hover:bg-accent-blue hover:text-white"
-              onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20learn%20more%20about%20Bariatric%20Surgery', '_blank')}
+              onClick={() => window.open('https://wa.me/917624959567?text=I%20want%20to%20learn%20more%20about%20Bariatric%20Surgery', '_blank')}
               data-testid="learn-surgery-button"
             >
               See If Surgery May Help You
@@ -145,7 +145,7 @@ const TreatmentComparison = () => {
           <div className="mt-8 text-center">
             <p className="text-slate-600 mb-4">Need help choosing the right treatment?</p>
             <Button
-              onClick={() => window.open('https://wa.me/919876543210?text=I%20need%20help%20choosing%20between%20Gastric%20Balloon%20and%20Bariatric%20Surgery', '_blank')}
+              onClick={() => window.open('https://wa.me/917624959567?text=I%20need%20help%20choosing%20between%20Gastric%20Balloon%20and%20Bariatric%20Surgery', '_blank')}
               className="bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 font-semibold px-8 py-3"
             >
               Chat with Our Treatment Coordinator

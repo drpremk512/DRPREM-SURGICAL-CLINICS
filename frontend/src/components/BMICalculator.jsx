@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Calculator } from 'lucide-react';
+import { metaPixelEvents } from '@/utils/metaPixel';
 
 const BMICalculator = ({ onComplete }) => {
   const [height, setHeight] = useState('');
@@ -12,6 +13,8 @@ const BMICalculator = ({ onComplete }) => {
 
   const calculateBMI = () => {
     if (!height || !weight) return;
+    
+    metaPixelEvents.startBMICalculation();
     
     const heightInM = parseFloat(height) / 100;
     const weightInKg = parseFloat(weight);
@@ -48,6 +51,9 @@ const BMICalculator = ({ onComplete }) => {
     }
     
     setResult({ bmi, category, categoryColor, recommendation });
+    
+    // Track BMI completion
+    metaPixelEvents.completeBMICalculation(parseFloat(bmi), category);
   };
 
   return (
@@ -116,10 +122,11 @@ const BMICalculator = ({ onComplete }) => {
             </p>
             <Button
               onClick={() => {
+                metaPixelEvents.startMetabolicAssessment();
                 setHeight('');
                 setWeight('');
                 setResult(null);
-                if (onComplete) onComplete({ height: parseFloat(height), weight: parseFloat(weight) });
+                if (onComplete) onComplete({ height: parseFloat(height), weight: parseFloat(weight), bmi: parseFloat(result.bmi), category: result.category });
               }}
               className="bg-deep-blue text-white hover:bg-deep-blue/90 px-8 py-6 text-lg font-semibold"
               data-testid="proceed-to-full-assessment"

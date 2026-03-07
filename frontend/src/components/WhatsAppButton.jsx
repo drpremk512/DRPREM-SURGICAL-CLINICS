@@ -16,7 +16,7 @@ const WhatsAppButton = () => {
   }, []);
 
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/919876543210?text=Hi,%20I%20want%20to%20learn%20more%20about%20your%20weight%20loss%20treatments', '_blank');
+    window.open('https://wa.me/917624959567?text=Hi,%20I%20want%20to%20learn%20more%20about%20your%20weight%20loss%20treatments', '_blank');
   };
 
   if (!isVisible) return null;

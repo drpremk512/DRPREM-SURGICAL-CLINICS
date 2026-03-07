@@ -93,7 +93,7 @@ const DoctorProfile = () => {
             </div>
 
             <Button
-              onClick={() => window.open('https://wa.me/919876543210?text=I%20want%20to%20schedule%20a%20consultation%20with%20Dr%20Prem%20Kumar', '_blank')}
+              onClick={() => window.open('https://wa.me/917624959567?text=I%20want%20to%20schedule%20a%20consultation%20with%20Dr%20Prem%20Kumar', '_blank')}
               className="w-full bg-electric-cyan text-deep-blue hover:bg-electric-cyan/90 text-lg py-6 font-bold flex items-center justify-center gap-2"
               data-testid="consult-doctor-button"
             >

@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -10,6 +10,7 @@ from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 import math
+import httpx
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -288,6 +289,99 @@ async def get_leads():
     except Exception as e:
         logging.error(f"Get leads error: {str(e)}")
         raise HTTPException(status_code=500, detail="Failed to retrieve leads")
+
+# ============= META LEAD ADS WEBHOOK =============
+
+@api_router.get("/meta/webhook")
+async def verify_meta_webhook(request: Request):
+    """Webhook verification for Meta Lead Ads"""
+    mode = request.query_params.get('hub.mode')
+    token = request.query_params.get('hub.verify_token')
+    challenge = request.query_params.get('hub.challenge')
+    
+    verify_token = os.environ.get('META_VERIFY_TOKEN', 'metabolic_future_2024')
+    
+    if mode == 'subscribe' and token == verify_token:
+        logging.info("Meta webhook verified successfully")
+        return int(challenge)
+    else:
+        logging.warning("Meta webhook verification failed")
+        raise HTTPException(status_code=403, detail="Verification failed")
+
+@api_router.post("/meta/webhook")
+async def receive_meta_lead(request: Request):
+    """Receive lead data from Meta Lead Ads"""
+    try:
+        data = await request.json()
+        logging.info(f"Received Meta webhook data: {data}")
+        
+        # Process lead data
+        if data.get('object') == 'page':
+            for entry in data.get('entry', []):
+                for change in entry.get('changes', []):
+                    if change.get('field') == 'leadgen':
+                        lead_id = change['value']['leadgen_id']
+                        
+                        # Fetch full lead data from Facebook API
+                        lead_data = await fetch_meta_lead_data(lead_id)
+                        
+                        # Store in database
+                        await store_meta_lead(lead_data)
+                        
+                        logging.info(f"New Meta lead stored: {lead_id}")
+        
+        return {"status": "success"}
+    
+    except Exception as e:
+        logging.error(f"Meta webhook error: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+async def fetch_meta_lead_data(lead_id: str):
+    """Fetch lead details from Facebook Graph API"""
+    access_token = os.environ.get('META_PAGE_ACCESS_TOKEN', '')
+    
+    if not access_token:
+        logging.warning("META_PAGE_ACCESS_TOKEN not configured")
+        return None
+    
+    url = f"https://graph.facebook.com/v18.0/{lead_id}"
+    params = {
+        'access_token': access_token,
+        'fields': 'id,created_time,field_data'
+    }
+    
+    async with httpx.AsyncClient() as client:
+        response = await client.get(url, params=params)
+        if response.status_code == 200:
+            return response.json()
+        else:
+            logging.error(f"Failed to fetch Meta lead data: {response.text}")
+            return None
+
+async def store_meta_lead(lead_data):
+    """Store Meta lead in database"""
+    if not lead_data:
+        return
+    
+    field_data = {field['name']: field['values'][0] for field in lead_data.get('field_data', [])}
+    
+    lead_doc = {
+        "id": str(uuid.uuid4()),
+        "source": "meta_lead_ads",
+        "meta_lead_id": lead_data.get('id'),
+        "name": field_data.get('full_name', ''),
+        "phone": field_data.get('phone_number', ''),
+        "email": field_data.get('email', ''),
+        "city": field_data.get('city', ''),
+        "weight": field_data.get('weight', ''),
+        "treatment_interest": field_data.get('treatment_interest', ''),
+        "created_at": lead_data.get('created_time'),
+        "processed_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.meta_leads.insert_one(lead_doc)
+    logging.info(f"Meta lead stored in database: {lead_doc['id']}")
+    return lead_doc
 
 # Include the router in the main app
 app.include_router(api_router)
